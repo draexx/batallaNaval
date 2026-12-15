@@ -15,6 +15,13 @@ El juego se desarrolla en un tablero de 10x10. Se despliegan varios tipos de bar
 
 Los jugadores introducen coordenadas (X, Y) para disparar a los barcos. El juego informa si el disparo fue "Agua", "Tocado" o si un barco ha sido "Hundido". El juego termina cuando todos los barcos han sido hundidos.
 
+## Modos de juego
+
+Al iniciar, se puede elegir entre:
+
+1. **Humano vs PC**: el jugador humano se enfrenta a una IA con estrategia *hunt/target* (dispara al azar y luego prioriza celdas adyacentes a los impactos).
+2. **Humano vs Humano**: dos jugadores alternan turnos en la misma consola. Cada uno ve únicamente su propio tablero con sus barcos.
+
 ## Cómo Compilar
 
 El proyecto usa **Maven**. Requiere JDK 11+ y Maven 3.9+.
@@ -65,5 +72,4 @@ pom.xml            Configuración de Maven
 
 ¡Las contribuciones son bienvenidas! Si deseas mejorar el juego, por favor considera hacer un fork del repositorio y enviar un Pull Request. Algunas áreas de mejora podrían ser:
 * Implementar una interfaz gráfica.
-* Añadir un modo de dos jugadores.
-* Añadir tests unitarios.
+* Mejorar la IA del PC (paridad, disparos en cruz, etc.).

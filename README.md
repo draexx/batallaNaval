@@ -40,7 +40,7 @@ Los archivos compilados quedan en `target/classes`.
 ### Consola
 
 ```bash
-java -cp target/classes Main
+java -cp target/classes com.pedrocarranza.batallanaval.Main
 ```
 
 El juego pedirá la coordenada de cada disparo (ej: `B7`). Cada turno se muestra tu tablero con los ejes de coordenadas.
@@ -64,16 +64,18 @@ mvn test
 ## Estructura del proyecto
 
 ```
-src/main/java/
+src/main/java/com/pedrocarranza/batallanaval/
   Main.java                  Entrada de la versión de consola
   ui/BatallaNavalApp.java    Interfaz gráfica JavaFX
   clases/
     barco/                   Barco (abstract) y tipos: Portaaviones, Submarino, Patrulla, Lancha
-    campobatalla/            CampoBatalla: tablero, disparos y renderizado
+    campobatalla/            CampoBatalla: estado del tablero y disparos
     coordenada/              Coordenada (notación A1-J10)
     disparo/                 DisparoResultado: resultado tipado de cada disparo
+    flota/                   Flota: composición de la flota estándar
     interfazbarcos/          InterfazBarco: contrato del barco
     pc/                      JugadorPC: IA hunt/target
+    tablero/                 TableroRenderer: renderizado ASCII del campo
 src/test/java/               Tests unitarios (JUnit 5)
 pom.xml                      Configuración de Maven
 ```

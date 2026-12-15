@@ -58,7 +58,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>ui.BatallaNavalApp</mainClass>
+                    <mainClass>com.pedrocarranza.batallanaval.ui.BatallaNavalApp</mainClass>
                 </configuration>
             </plugin>
         </plugins>

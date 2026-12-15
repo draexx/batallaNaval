@@ -50,6 +50,14 @@ java -cp target/classes Main
 
 El juego te pedirá la coordenada de cada disparo (ej: `B7`). Cada turno se muestra tu tablero con los ejes de coordenadas.
 
+## Ejecutar versión gráfica (JavaFX)
+
+```bash
+mvn exec:java
+```
+
+Se abre una ventana con dos tableros: **Tu flota** (tus barcos visibles en verde) y **Aguas enemigas** (clic en una celda para disparar). El PC responde automáticamente. Colores: azul = agua, blanco = disparo al agua, rojo = impacto.
+
 ## Tests
 
 El proyecto incluye tests unitarios con JUnit 5:

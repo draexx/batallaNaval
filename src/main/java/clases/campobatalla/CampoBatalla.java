@@ -242,7 +242,12 @@ public class CampoBatalla {
         }
     }
 
-    private boolean esImpacto(Coordenada disparo) {
+    /**
+     * Indica si una coordenada impactó alguna parte de un barco.
+     * @param disparo coordenada a verificar
+     * @return true si el disparo impactó un barco
+     */
+    public boolean esImpacto(Coordenada disparo) {
         for (InterfazBarco barco : barcosEnCampo) {
             if (barco.fueImpactadoEn(disparo)) {
                 return true;

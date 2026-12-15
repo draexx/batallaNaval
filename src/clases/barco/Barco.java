@@ -44,6 +44,7 @@ public abstract class Barco implements InterfazBarco {
         this.resistencia = resistencia;
     }
 
+    @Override
     public Coordenada[] getCoordenadas() {
         return coordenadas;
     }
@@ -54,6 +55,7 @@ public abstract class Barco implements InterfazBarco {
 
     // Este método debe ser llamado después de que el barco es creado por una subclase.
     // Opcionalmente, podría ser llamado desde el constructor de CampoBatalla al agregar el barco.
+    @Override
     public void generarCoordenadas(int dimensionMaximaCampo) {
         Random random = new Random();
         int startPos;
@@ -90,6 +92,7 @@ public abstract class Barco implements InterfazBarco {
         return false;
     }
 
+    @Override
     public boolean fueImpactadoEn(Coordenada disparo) {
         for (int i = 0; i < this.getCoordenadas().length; i++) {
             if (this.getCoordenadas()[i] != null && this.getCoordenadas()[i].equals(disparo)) {
@@ -101,15 +104,12 @@ public abstract class Barco implements InterfazBarco {
 
     @Override
     public boolean verificarHundimiento() {
-        boolean hundido = this.resistencia <= 0;
-        if (hundido) {
-            System.out.println("¡Barco de tamaño " + this.tamanio + " hundido!");
-        }
-        return hundido;
+        return this.resistencia <= 0;
     }
 
     // Método para obtener el nombre del tipo de barco, útil para mensajes.
     // Las subclases pueden sobrescribirlo.
+    @Override
     public String getTipo() {
         return "Barco Genérico";
     }

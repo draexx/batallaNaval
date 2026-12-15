@@ -1,8 +1,7 @@
 package clases.campobatalla;
 
-import clases.barco.Barco; // Importar la clase base Barco
+import clases.interfazbarcos.InterfazBarco;
 import clases.coordenada.Coordenada;
-// import clases.interfazbarcos.InterfazBarco; // Ya no es necesario si usamos Barco directamente
 
 import java.util.ArrayList;
 import java.util.HashSet; // Importar HashSet
@@ -13,7 +12,7 @@ public class CampoBatalla {
 
     // private Coordenada coordenadas; // Atributo no utilizado, eliminado.
 
-    private ArrayList<Barco> barcosEnCampo; // Cambiado a ArrayList<Barco> y renombrado
+    private ArrayList<InterfazBarco> barcosEnCampo;
 
     private Integer dimension = 10; // Dimensión por defecto del campo de batalla, inicializada.
 
@@ -30,14 +29,14 @@ public class CampoBatalla {
      * Constructores de la clase
      */
     public CampoBatalla() {
-        barcosEnCampo = new ArrayList<Barco>();
+        barcosEnCampo = new ArrayList<InterfazBarco>();
         disparosRealizados = new HashSet<Coordenada>();
         // this.dimension ya está inicializada a 10
     }
 
     public CampoBatalla(Integer dimension){
         this.dimension = dimension; // Establecer la dimensión
-        barcosEnCampo = new ArrayList<Barco>();
+        barcosEnCampo = new ArrayList<InterfazBarco>();
         disparosRealizados = new HashSet<Coordenada>();
     }
 
@@ -65,11 +64,11 @@ public class CampoBatalla {
         this.ultimoDisparo = ultimoDisparo;
     }
 
-    public ArrayList<Barco> getBarcosEnCampo() { // Actualizado el tipo de retorno y nombre
+    public ArrayList<InterfazBarco> getBarcosEnCampo() {
         return barcosEnCampo;
     }
 
-    public void setBarcosEnCampo(ArrayList<Barco> barcosEnCampo) { // Actualizado el tipo de parámetro y nombre
+    public void setBarcosEnCampo(ArrayList<InterfazBarco> barcosEnCampo) {
         this.barcosEnCampo = barcosEnCampo;
     }
 
@@ -90,9 +89,9 @@ public class CampoBatalla {
      * Metodo para agregar barcos en campo.
      * El barco ya debe tener sus coordenadas generadas antes de ser agregado,
      * o se generan aquí.
-     * @param barco parametro de tipo Barco para agregar al campo
+     * @param barco parametro de tipo InterfazBarco para agregar al campo
      */
-    public void agregarBarco(Barco barco){ // Tipo de parámetro cambiado a Barco
+    public void agregarBarco(InterfazBarco barco){
         // Es crucial que el barco tenga sus coordenadas generadas.
         // Lo haremos aquí para asegurar consistencia, usando la dimensión del campo.
         barco.generarCoordenadas(this.getDimension());
@@ -111,13 +110,12 @@ public class CampoBatalla {
         System.out.println("Disparando a: " + coordenadaDisparo);
 
         boolean impactoDetectado = false;
-        for (Barco barco : barcosEnCampo) {
+        for (InterfazBarco barco : barcosEnCampo) {
             if (barco.verificarDisparo(coordenadaDisparo)) {
                 impactoDetectado = true;
                 // El método verificarDisparo en Barco ya imprime "¡Tocado!"
                 if (barco.verificarHundimiento()) {
-                    // El método verificarHundimiento en Barco ya imprime "¡Barco hundido!"
-                    System.out.println("El " + barco.getTipo() + " ha sido completamente hundido.");
+                    System.out.println("¡" + barco.getTipo() + " hundido!");
                 }
                 break; // Asumimos que una coordenada solo puede impactar un barco (o una parte de un barco)
             }
@@ -129,7 +127,7 @@ public class CampoBatalla {
     }
 
     public void mostrarBarcos(){ // Renombrado barcosEnCampo
-        for (Barco barco : barcosEnCampo){ // Uso de for-each y tipo Barco
+        for (InterfazBarco barco : barcosEnCampo){ // Uso de for-each y tipo Barco
             System.out.println(barco.toString()); // Llamada explícita a toString() por claridad
         }
     }
@@ -142,7 +140,7 @@ public class CampoBatalla {
         if (barcosEnCampo.isEmpty()) {
             return false; // No hay barcos, así que no pueden estar todos hundidos.
         }
-        for (Barco barco : barcosEnCampo) {
+        for (InterfazBarco barco : barcosEnCampo) {
             if (!barco.verificarHundimiento()) {
                 return false; // Si al menos un barco no está hundido, entonces no todos están hundidos.
             }
@@ -156,7 +154,7 @@ public class CampoBatalla {
      */
     public int getBarcosHundidos() {
         int barcosHundidos = 0;
-        for (Barco barco : barcosEnCampo) {
+        for (InterfazBarco barco : barcosEnCampo) {
             if (barco.verificarHundimiento()) {
                 barcosHundidos++;
             }
@@ -187,7 +185,7 @@ public class CampoBatalla {
     }
 
     private void colocarBarcos(char[][] tablero) {
-        for (Barco barco : barcosEnCampo) {
+        for (InterfazBarco barco : barcosEnCampo) {
             for (Coordenada c : barco.getCoordenadas()) {
                 if (c != null) {
                     tablero[c.getPosY()][c.getPosX()] = BARCO;
@@ -207,7 +205,7 @@ public class CampoBatalla {
     }
 
     private boolean esImpacto(Coordenada disparo) {
-        for (Barco barco : barcosEnCampo) {
+        for (InterfazBarco barco : barcosEnCampo) {
             if (barco.fueImpactadoEn(disparo)) {
                 return true;
             }

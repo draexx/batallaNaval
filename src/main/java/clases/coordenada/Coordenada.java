@@ -43,9 +43,14 @@ public class Coordenada {
         this.posY = posY;
     }
 
+    /**
+     * Representación legible de la coordenada en notación de Battleship:
+     * letra de columna (A, B, C...) + número de fila (1, 2, 3...).
+     * Ejemplo: posX=1, posY=6 → "B7"
+     */
     @Override
     public String toString() {
-        return "Coordenada{" + "posX=" + posX + ", posY=" + posY + '}';
+        return "" + (char) ('A' + posX) + (posY + 1);
     }
 
     @Override

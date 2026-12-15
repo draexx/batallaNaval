@@ -159,7 +159,7 @@ public class BatallaNavalApp extends Application {
 
         DisparoResultado resultado = campoRival.disparar(c);
         actualizarCeldaRival(x, y);
-        agregarLog("Tú → " + nombreCoordenada(x, y) + ": " + resultado.getMensaje());
+        agregarLog("Tú → " + c + ": " + resultado.getMensaje());
         estadoLabel.setText(mensajeEstado(resultado));
 
         if (campoRival.todosHundidos()) {
@@ -177,11 +177,10 @@ public class BatallaNavalApp extends Application {
     private void turnoComputadora() {
         Coordenada c = pc.elegirDisparo(campoPropio);
         DisparoResultado resultado = campoPropio.disparar(c);
-        agregarLog("PC → " + nombreCoordenada(c.getPosX(), c.getPosY()) + ": " + resultado.getMensaje());
+        agregarLog("PC → " + c + ": " + resultado.getMensaje());
 
         refrescarTableroPropio();
-        estadoLabel.setText("PC disparó a " + nombreCoordenada(c.getPosX(), c.getPosY())
-                + " — " + mensajeEstado(resultado));
+        estadoLabel.setText("PC disparó a " + c + " — " + mensajeEstado(resultado));
         turnoPC = false;
         deshabilitarTableroRival(false);
 
@@ -273,10 +272,6 @@ public class BatallaNavalApp extends Application {
             }
         }
         return false;
-    }
-
-    private String nombreCoordenada(int x, int y) {
-        return "" + (char) ('A' + x) + (y + 1);
     }
 
     private String colorHex(Color c) {

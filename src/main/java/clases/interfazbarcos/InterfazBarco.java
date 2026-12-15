@@ -32,6 +32,11 @@ public interface InterfazBarco {
     boolean verificarDisparo(Coordenada disparo);
 
     /**
+     * @return partes del barco que aún no fueron impactadas
+     */
+    Integer getResistencia();
+
+    /**
      * @return true si el barco fue completamente hundido
      */
     boolean verificarHundimiento();

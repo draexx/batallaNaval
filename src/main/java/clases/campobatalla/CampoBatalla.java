@@ -1,5 +1,6 @@
 package clases.campobatalla;
 
+import clases.disparo.DisparoResultado;
 import clases.interfazbarcos.InterfazBarco;
 import clases.coordenada.Coordenada;
 
@@ -122,32 +123,35 @@ public class CampoBatalla {
         return false;
     }
 
-    public void disparar(Coordenada coordenadaDisparo) {
+    /**
+     * Procesa un disparo sobre el campo de batalla.
+     * @param coordenadaDisparo coordenada objetivo
+     * @return DisparoResultado con el tipo de resultado y el mensaje a mostrar
+     */
+    public DisparoResultado disparar(Coordenada coordenadaDisparo) {
         this.setUltimoDisparo(coordenadaDisparo); // Guardar el último disparo
 
         if (disparosRealizados.contains(coordenadaDisparo)) {
-            System.out.println("Disparo repetido en " + coordenadaDisparo + ". Intenta de nuevo.");
-            return; // No procesar más si el disparo es repetido
+            return new DisparoResultado(DisparoResultado.Tipo.REPETIDO,
+                    "Disparo repetido en " + coordenadaDisparo + ". Intenta de nuevo.", null);
         }
 
         disparosRealizados.add(coordenadaDisparo);
-        System.out.println("Disparando a: " + coordenadaDisparo);
 
-        boolean impactoDetectado = false;
         for (InterfazBarco barco : barcosEnCampo) {
             if (barco.verificarDisparo(coordenadaDisparo)) {
-                impactoDetectado = true;
-                // El método verificarDisparo en Barco ya imprime "¡Tocado!"
+                String tocado = "¡Tocado en " + coordenadaDisparo
+                        + "! Resistencia restante: " + barco.getResistencia();
                 if (barco.verificarHundimiento()) {
-                    System.out.println("¡" + barco.getTipo() + " hundido!");
+                    return new DisparoResultado(DisparoResultado.Tipo.HUNDIDO,
+                            tocado + "\n¡" + barco.getTipo() + " hundido!", barco);
                 }
-                break; // Asumimos que una coordenada solo puede impactar un barco (o una parte de un barco)
+                return new DisparoResultado(DisparoResultado.Tipo.TOCADO, tocado, barco);
             }
         }
 
-        if (!impactoDetectado) {
-            System.out.println("Agua. Ningún barco impactado en " + coordenadaDisparo);
-        }
+        return new DisparoResultado(DisparoResultado.Tipo.AGUA,
+                "Agua. Ningún barco impactado en " + coordenadaDisparo, null);
     }
 
     public void mostrarBarcos(){ // Renombrado barcosEnCampo

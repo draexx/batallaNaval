@@ -6,6 +6,7 @@ import clases.barco.Portaaviones;
 import clases.barco.Submarino;
 import clases.campobatalla.CampoBatalla;
 import clases.coordenada.Coordenada;
+import clases.disparo.DisparoResultado;
 import clases.interfazbarcos.InterfazBarco;
 import clases.pc.JugadorPC;
 import javafx.animation.PauseTransition;
@@ -15,6 +16,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -46,6 +48,7 @@ public class BatallaNavalApp extends Application {
     private Button[][] botonesPropio;
     private Button[][] botonesRival;
     private Label estadoLabel;
+    private TextArea logArea;
 
     private boolean turnoPC = false;
     private boolean juegoTerminado = false;
@@ -68,6 +71,11 @@ public class BatallaNavalApp extends Application {
         estadoLabel = new Label("Tu turno: elegí una celda del tablero enemigo");
         estadoLabel.setFont(Font.font(14));
 
+        logArea = new TextArea();
+        logArea.setEditable(false);
+        logArea.setPrefRowCount(5);
+        logArea.setStyle("-fx-font-family: monospace;");
+
         VBox root = new VBox(20);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(20));
@@ -77,7 +85,7 @@ public class BatallaNavalApp extends Application {
         tableros.setAlignment(Pos.CENTER);
         tableros.getChildren().addAll(tableroPropio, tableroRival);
 
-        root.getChildren().addAll(tableros, estadoLabel);
+        root.getChildren().addAll(tableros, estadoLabel, logArea);
 
         Scene scene = new Scene(root);
         stage.setTitle("Batalla Naval");
@@ -149,9 +157,10 @@ public class BatallaNavalApp extends Application {
             return;
         }
 
-        campoRival.disparar(c);
+        DisparoResultado resultado = campoRival.disparar(c);
         actualizarCeldaRival(x, y);
-        estadoLabel.setText("Disparaste a " + nombreCoordenada(x, y) + ". Turno del PC...");
+        agregarLog("Tú → " + nombreCoordenada(x, y) + ": " + resultado.getMensaje());
+        estadoLabel.setText(mensajeEstado(resultado));
 
         if (campoRival.todosHundidos()) {
             finDeJuego("¡Ganaste!");
@@ -167,15 +176,34 @@ public class BatallaNavalApp extends Application {
 
     private void turnoComputadora() {
         Coordenada c = pc.elegirDisparo(campoPropio);
-        campoPropio.disparar(c);
-        estadoLabel.setText("El PC disparó a " + nombreCoordenada(c.getPosX(), c.getPosY()) + ". Tu turno.");
+        DisparoResultado resultado = campoPropio.disparar(c);
+        agregarLog("PC → " + nombreCoordenada(c.getPosX(), c.getPosY()) + ": " + resultado.getMensaje());
 
         refrescarTableroPropio();
+        estadoLabel.setText("PC disparó a " + nombreCoordenada(c.getPosX(), c.getPosY())
+                + " — " + mensajeEstado(resultado));
         turnoPC = false;
         deshabilitarTableroRival(false);
 
         if (campoPropio.todosHundidos()) {
             finDeJuego("El PC ganó. ¡Inténtalo de nuevo!");
+        }
+    }
+
+    private void agregarLog(String linea) {
+        logArea.appendText(linea.replace("\n", " / ") + "\n");
+    }
+
+    private String mensajeEstado(DisparoResultado resultado) {
+        switch (resultado.getTipo()) {
+            case TOCADO:
+                return "¡Tocado!";
+            case HUNDIDO:
+                return "¡" + resultado.getBarco().getTipo() + " hundido!";
+            case AGUA:
+                return "Agua";
+            default:
+                return resultado.getMensaje();
         }
     }
 

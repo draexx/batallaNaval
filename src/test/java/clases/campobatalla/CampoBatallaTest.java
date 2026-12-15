@@ -3,6 +3,7 @@ package clases.campobatalla;
 import clases.barco.Lancha;
 import clases.barco.Patrulla;
 import clases.coordenada.Coordenada;
+import clases.disparo.DisparoResultado;
 import clases.interfazbarcos.InterfazBarco;
 import org.junit.jupiter.api.Test;
 
@@ -73,6 +74,30 @@ class CampoBatallaTest {
 
         assertTrue(campo.todosHundidos());
         assertEquals(2, campo.getBarcosHundidos());
+    }
+
+    @Test
+    void dispararDevuelveElTipoDeResultadoCorrecto() {
+        CampoBatalla campo = new CampoBatalla(DIMENSION);
+        campo.agregarBarco(new Lancha(true)); // 1 celda
+
+        Coordenada enBarco = campo.getBarcosEnCampo().get(0).getCoordenadas()[0];
+
+        // Agua: buscar celda fuera del barco
+        Coordenada agua = null;
+        for (int x = 0; x < DIMENSION && agua == null; x++) {
+            for (int y = 0; y < DIMENSION; y++) {
+                Coordenada c = new Coordenada(x, y);
+                if (!c.equals(enBarco)) {
+                    agua = c;
+                    break;
+                }
+            }
+        }
+
+        assertEquals(DisparoResultado.Tipo.AGUA, campo.disparar(agua).getTipo());
+        assertEquals(DisparoResultado.Tipo.HUNDIDO, campo.disparar(enBarco).getTipo());
+        assertEquals(DisparoResultado.Tipo.REPETIDO, campo.disparar(agua).getTipo());
     }
 
     @Test

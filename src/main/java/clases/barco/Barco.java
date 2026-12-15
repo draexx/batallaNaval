@@ -36,6 +36,7 @@ public abstract class Barco implements InterfazBarco {
         this.tamanio = tamanio;
     }
 
+    @Override
     public Integer getResistencia() {
         return resistencia;
     }
@@ -84,7 +85,6 @@ public abstract class Barco implements InterfazBarco {
                 if (!partesImpactadas[i]) {
                     this.partesImpactadas[i] = true;
                     this.resistencia--;
-                    System.out.println("¡Tocado en " + disparo + "! Resistencia restante: " + this.resistencia);
                 }
                 return true;
             }

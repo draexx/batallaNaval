@@ -70,9 +70,10 @@ public class Main {
                 System.out.println("El PC dispara a: " + disparo);
             } else {
                 disparo = pedirCoordenada(t, rival.getDimension());
+                System.out.println("Disparando a: " + disparo);
             }
 
-            rival.disparar(disparo);
+            System.out.println(rival.disparar(disparo).getMensaje());
 
             if (rival.todosHundidos()) {
                 ganador = nombreJugador;

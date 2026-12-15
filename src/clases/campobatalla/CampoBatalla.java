@@ -89,13 +89,37 @@ public class CampoBatalla {
      * Metodo para agregar barcos en campo.
      * El barco ya debe tener sus coordenadas generadas antes de ser agregado,
      * o se generan aquí.
+     * Se reintenta la generación hasta que el barco no se superponga
+     * con los barcos ya desplegados.
      * @param barco parametro de tipo InterfazBarco para agregar al campo
      */
     public void agregarBarco(InterfazBarco barco){
-        // Es crucial que el barco tenga sus coordenadas generadas.
-        // Lo haremos aquí para asegurar consistencia, usando la dimensión del campo.
-        barco.generarCoordenadas(this.getDimension());
+        do {
+            barco.generarCoordenadas(this.getDimension());
+        } while (seSuperpone(barco));
         this.barcosEnCampo.add(barco);
+    }
+
+    /**
+     * Verifica si alguna coordenada del barco coincide con la de otro barco
+     * ya desplegado en el campo.
+     * @param barco barco a verificar
+     * @return true si hay superposición, false en caso contrario
+     */
+    private boolean seSuperpone(InterfazBarco barco){
+        for (Coordenada c : barco.getCoordenadas()) {
+            if (c == null) {
+                continue;
+            }
+            for (InterfazBarco otro : barcosEnCampo) {
+                for (Coordenada oc : otro.getCoordenadas()) {
+                    if (oc != null && oc.equals(c)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     public void disparar(Coordenada coordenadaDisparo) {

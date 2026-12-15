@@ -49,12 +49,11 @@ El juego te pedirá que introduzcas las coordenadas X e Y para cada disparo.
 
 ## Nota Importante
 
-* **Superposición de Barcos:** Actualmente, existe la posibilidad de que los barcos se superpongan al ser generados aleatoriamente en el tablero. Esta es una limitación conocida del estado actual del juego y no fue abordada en la refactorización reciente, ya que requeriría implementar una lógica de validación de posiciones más compleja.
+* **Superposición de Barcos:** Los barcos se generan aleatoriamente pero `CampoBatalla.agregarBarco()` reintenta la generación hasta que no se superpongan con los barcos ya desplegados.
 
 ## Contribuir
 
 ¡Las contribuciones son bienvenidas! Si deseas mejorar el juego, por favor considera hacer un fork del repositorio y enviar un Pull Request. Algunas áreas de mejora podrían ser:
 * Implementar una interfaz gráfica.
 * Añadir un modo de dos jugadores.
-* Solucionar el problema de superposición de barcos.
 * Añadir tests unitarios.

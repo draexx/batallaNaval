@@ -239,9 +239,15 @@ public class CampoBatalla {
 
     private String convertirTableroAString(char[][] tablero) {
         StringBuilder sb = new StringBuilder();
+        sb.append("    ");
+        for (int j = 0; j < dimension; j++) {
+            sb.append((char) ('A' + j)).append(' ');
+        }
+        sb.append("\n");
         for (int i = 0; i < dimension; i++) {
+            sb.append(String.format("%3d ", i + 1));
             for (int j = 0; j < dimension; j++) {
-                sb.append(tablero[i][j]).append(" ");
+                sb.append(tablero[i][j]).append(' ');
             }
             sb.append("\n");
         }

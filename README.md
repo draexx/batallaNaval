@@ -13,7 +13,7 @@ El juego se desarrolla en un tablero de 10x10. Se despliegan varios tipos de bar
 * Patrulla (tamaño 2)
 * Lancha (tamaño 1)
 
-Los jugadores introducen coordenadas (X, Y) para disparar a los barcos. El juego informa si el disparo fue "Agua", "Tocado" o si un barco ha sido "Hundido". El juego termina cuando todos los barcos han sido hundidos.
+Los jugadores introducen coordenadas en formato letra+número (columna A-J, fila 1-10, ej: `B7`) para disparar a los barcos. El juego informa si el disparo fue "Agua", "Tocado" o si un barco ha sido "Hundido". El juego termina cuando todos los barcos han sido hundidos.
 
 ## Modos de juego
 
@@ -46,7 +46,7 @@ Los archivos compilados quedan en `target/classes`.
 java -cp target/classes Main
 ```
 
-El juego te pedirá que introduzcas las coordenadas X e Y para cada disparo.
+El juego te pedirá la coordenada de cada disparo (ej: `B7`). Cada turno se muestra tu tablero con los ejes de coordenadas.
 
 ## Tests
 

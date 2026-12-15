@@ -75,19 +75,26 @@ public class Main {
     }
 
     private static Coordenada pedirCoordenada(Scanner t, int dimension) {
-        int corX;
-        int corY;
-        do {
-            System.out.print("Ingrese coordenada X para el disparo: ");
-            corX = t.nextInt();
-            System.out.print("Ingrese coordenada Y para el disparo: ");
-            corY = t.nextInt();
+        while (true) {
+            System.out.print("Ingrese coordenada (ej: B7): ");
+            String entrada = t.next().trim().toUpperCase();
 
-            if (corX < 0 || corX >= dimension || corY < 0 || corY >= dimension) {
-                System.out.println("Coordenadas fuera de los límites del tablero. Inténtelo de nuevo.");
+            // Letra de columna (A en adelante) + número de fila (1 en adelante)
+            if (entrada.matches("[A-Z][0-9]{1,2}")) {
+                int x = entrada.charAt(0) - 'A';
+                int y;
+                try {
+                    y = Integer.parseInt(entrada.substring(1)) - 1;
+                } catch (NumberFormatException e) {
+                    y = -1;
+                }
+                if (x >= 0 && x < dimension && y >= 0 && y < dimension) {
+                    return new Coordenada(x, y);
+                }
             }
-        } while (corX < 0 || corX >= dimension || corY < 0 || corY >= dimension);
-        return new Coordenada(corX, corY);
+            System.out.println("Coordenada inválida. Use letra de columna (A-" + (char) ('A' + dimension - 1)
+                    + ") y número de fila (1-" + dimension + "), ej: B7.");
+        }
     }
 
     private static void desplegarFlota(CampoBatalla campo) {

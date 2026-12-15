@@ -32,8 +32,8 @@ Thumbs.db
 # Archivo de lista de fuentes para compilación
 sources.txt
 
-# Directorios de dependencias (si se usan herramientas como Maven o Gradle)
-# target/
-# build/
-# .gradle/
-# .mvn/
+# Directorios de dependencias y build (Maven/Gradle)
+target/
+build/
+.gradle/
+.mvn/

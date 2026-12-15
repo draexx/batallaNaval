@@ -17,35 +17,45 @@ Los jugadores introducen coordenadas (X, Y) para disparar a los barcos. El juego
 
 ## Cómo Compilar
 
-El proyecto utiliza una estructura de directorios estándar de Java. Para compilar el juego:
+El proyecto usa **Maven**. Requiere JDK 11+ y Maven 3.9+.
 
-1. Asegúrate de tener un JDK (Java Development Kit) instalado.
-2. Navega a la raíz del repositorio en tu terminal.
-3. Crea un directorio para los archivos compilados (por ejemplo, `out`):
-    ```bash
-    mkdir -p out/production/batallaNaval
-    ```
+Si Maven no está en tu PATH, en esta máquina está instalado en `~/tools/apache-maven-3.9.16/bin`:
 
-4. Compila los archivos Java:
-    ```bash
-    find src -name "*.java" > sources.txt
-    javac -d out/production/batallaNaval @sources.txt
-    ```
-    O, si prefieres compilar manualmente cada paquete (aunque `find` es más robusto):
-    ```bash
-    # Ejemplo (ajusta según sea necesario si la estructura de paquetes cambia)
-    # javac -d out/production/batallaNaval src/clases/coordenada/*.java src/clases/interfazbarcos/*.java src/clases/barco/*.java src/clases/campobatalla/*.java src/Main.java
-    ```
+```bash
+export PATH="$HOME/tools/apache-maven-3.9.16/bin:$PATH"
+```
+
+Compilar el proyecto:
+
+```bash
+mvn compile
+```
+
+Los archivos compilados quedan en `target/classes`.
 
 ## Cómo Ejecutar
 
-Una vez compilado, puedes ejecutar el juego desde la raíz del proyecto:
-
 ```bash
-java -cp out/production/batallaNaval Main
+java -cp target/classes Main
 ```
 
 El juego te pedirá que introduzcas las coordenadas X e Y para cada disparo.
+
+## Tests
+
+El proyecto incluye tests unitarios con JUnit 5:
+
+```bash
+mvn test
+```
+
+## Estructura del proyecto
+
+```
+src/main/java/     Código fuente
+src/test/java/     Tests unitarios (JUnit 5)
+pom.xml            Configuración de Maven
+```
 
 ## Nota Importante
 

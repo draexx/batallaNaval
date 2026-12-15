@@ -1,9 +1,6 @@
-import clases.barco.Lancha;
-import clases.barco.Patrulla;
-import clases.barco.Portaaviones;
-import clases.barco.Submarino;
 import clases.campobatalla.CampoBatalla;
 import clases.coordenada.Coordenada;
+import clases.flota.Flota;
 import clases.pc.JugadorPC;
 
 import java.util.Scanner;
@@ -43,8 +40,8 @@ public class Main {
 
         CampoBatalla campoJugador1 = new CampoBatalla(DIMENSION);
         CampoBatalla campoJugador2 = new CampoBatalla(DIMENSION);
-        desplegarFlota(campoJugador1);
-        desplegarFlota(campoJugador2);
+        Flota.desplegarEstandar(campoJugador1);
+        Flota.desplegarEstandar(campoJugador2);
         JugadorPC pc = new JugadorPC();
 
         String nombreJugador1 = "Jugador 1";
@@ -175,10 +172,4 @@ public class Main {
         }
     }
 
-    private static void desplegarFlota(CampoBatalla campo) {
-        campo.agregarBarco(new Portaaviones(true));
-        campo.agregarBarco(new Submarino(false));
-        campo.agregarBarco(new Patrulla(true));
-        campo.agregarBarco(new Lancha(false));
-    }
 }

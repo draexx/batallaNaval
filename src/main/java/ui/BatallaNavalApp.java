@@ -1,12 +1,9 @@
 package ui;
 
-import clases.barco.Lancha;
-import clases.barco.Patrulla;
-import clases.barco.Portaaviones;
-import clases.barco.Submarino;
 import clases.campobatalla.CampoBatalla;
 import clases.coordenada.Coordenada;
 import clases.disparo.DisparoResultado;
+import clases.flota.Flota;
 import clases.interfazbarcos.InterfazBarco;
 import clases.pc.JugadorPC;
 import javafx.animation.PauseTransition;
@@ -57,8 +54,8 @@ public class BatallaNavalApp extends Application {
     public void start(Stage stage) {
         campoPropio = new CampoBatalla(DIMENSION);
         campoRival = new CampoBatalla(DIMENSION);
-        desplegarFlota(campoPropio);
-        desplegarFlota(campoRival);
+        Flota.desplegarEstandar(campoPropio);
+        Flota.desplegarEstandar(campoRival);
         pc = new JugadorPC();
 
         botonesPropio = crearTablero(campoPropio, false);
@@ -277,13 +274,6 @@ public class BatallaNavalApp extends Application {
     private String colorHex(Color c) {
         return String.format("#%02x%02x%02x",
                 (int) (c.getRed() * 255), (int) (c.getGreen() * 255), (int) (c.getBlue() * 255));
-    }
-
-    private void desplegarFlota(CampoBatalla campo) {
-        campo.agregarBarco(new Portaaviones(true));
-        campo.agregarBarco(new Submarino(false));
-        campo.agregarBarco(new Patrulla(true));
-        campo.agregarBarco(new Lancha(false));
     }
 
     public static void main(String[] args) {

@@ -3,6 +3,7 @@ package clases.campobatalla;
 import clases.disparo.DisparoResultado;
 import clases.interfazbarcos.InterfazBarco;
 import clases.coordenada.Coordenada;
+import clases.tablero.TableroRenderer;
 
 import java.util.ArrayList;
 import java.util.HashSet; // Importar HashSet
@@ -17,13 +18,7 @@ public class CampoBatalla {
 
     private Integer dimension = 10; // Dimensión por defecto del campo de batalla, inicializada.
 
-    private Set<Coordenada> disparosRealizados; // Cambiado a Set<Coordenada>
-
-    // Constantes para la representación del tablero
-    private static final char AGUA = '~';
-    private static final char BARCO = 'B';
-    private static final char IMPACTO = 'X';
-    private static final char AGUA_DISPARADA = 'O';
+    private Set<Coordenada> disparosRealizados;
 
 
     /**
@@ -204,46 +199,13 @@ public class CampoBatalla {
         return barcosHundidos;
     }
 
+    /**
+     * Renderiza el campo como tablero ASCII.
+     * La lógica de renderizado vive en TableroRenderer.
+     * @param mostrarBarcos true para revelar los barcos, false para ocultarlos
+     */
     public String dibujarTablero(boolean mostrarBarcos) {
-        char[][] tablero = inicializarTablero();
-        
-        if (mostrarBarcos) {
-            colocarBarcos(tablero);
-        }
-        
-        marcarDisparos(tablero);
-        
-        return convertirTableroAString(tablero);
-    }
-
-    private char[][] inicializarTablero() {
-        char[][] tablero = new char[dimension][dimension];
-        for (int i = 0; i < dimension; i++) {
-            for (int j = 0; j < dimension; j++) {
-                tablero[i][j] = AGUA;
-            }
-        }
-        return tablero;
-    }
-
-    private void colocarBarcos(char[][] tablero) {
-        for (InterfazBarco barco : barcosEnCampo) {
-            for (Coordenada c : barco.getCoordenadas()) {
-                if (c != null) {
-                    tablero[c.getPosY()][c.getPosX()] = BARCO;
-                }
-            }
-        }
-    }
-
-    private void marcarDisparos(char[][] tablero) {
-        for (Coordenada disparo : disparosRealizados) {
-            if (esImpacto(disparo)) {
-                tablero[disparo.getPosY()][disparo.getPosX()] = IMPACTO;
-            } else {
-                tablero[disparo.getPosY()][disparo.getPosX()] = AGUA_DISPARADA;
-            }
-        }
+        return new TableroRenderer(this).dibujar(mostrarBarcos);
     }
 
     /**
@@ -258,22 +220,5 @@ public class CampoBatalla {
             }
         }
         return false;
-    }
-
-    private String convertirTableroAString(char[][] tablero) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("    ");
-        for (int j = 0; j < dimension; j++) {
-            sb.append((char) ('A' + j)).append(' ');
-        }
-        sb.append("\n");
-        for (int i = 0; i < dimension; i++) {
-            sb.append(String.format("%3d ", i + 1));
-            for (int j = 0; j < dimension; j++) {
-                sb.append(tablero[i][j]).append(' ');
-            }
-            sb.append("\n");
-        }
-        return sb.toString();
     }
 }

@@ -20,7 +20,9 @@ Los jugadores introducen coordenadas en formato letra+número (columna A-J, fila
 Al iniciar, se puede elegir entre:
 
 1. **Humano vs PC**: el jugador humano se enfrenta a una IA con estrategia *hunt/target* (dispara al azar y luego prioriza celdas adyacentes a los impactos).
-2. **Humano vs Humano**: dos jugadores alternan turnos en la misma consola. Cada uno ve únicamente su propio tablero con sus barcos.
+2. **Humano vs Humano**: dos jugadores alternan turnos en la misma consola con pantalla limpia entre turnos. Cada uno ve únicamente su propio tablero con sus barcos.
+
+Al finalizar cada partida se muestra un resumen con el ganador y estadísticas por jugador (disparos, aciertos y precisión), y un menú para revancha, cambio de modo o salida.
 
 ## Cómo Compilar
 

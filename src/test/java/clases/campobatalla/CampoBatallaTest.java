@@ -76,6 +76,35 @@ class CampoBatallaTest {
     }
 
     @Test
+    void getAciertosCuentaSoloImpactos() {
+        CampoBatalla campo = new CampoBatalla(DIMENSION);
+        campo.agregarBarco(new Patrulla(true)); // 2 celdas de barco
+
+        Set<Coordenada> delBarco = new HashSet<>();
+        for (Coordenada c : campo.getBarcosEnCampo().get(0).getCoordenadas()) {
+            delBarco.add(c);
+        }
+
+        // Un impacto seguro
+        campo.disparar(delBarco.iterator().next());
+
+        // Dos disparos al agua (coordenadas fuera del barco)
+        int agua = 0;
+        for (int x = 0; x < DIMENSION && agua < 2; x++) {
+            for (int y = 0; y < DIMENSION && agua < 2; y++) {
+                Coordenada c = new Coordenada(x, y);
+                if (!delBarco.contains(c)) {
+                    campo.disparar(c);
+                    agua++;
+                }
+            }
+        }
+
+        assertEquals(3, campo.getDisparosRealizados().size());
+        assertEquals(1, campo.getAciertos());
+    }
+
+    @Test
     void dispararEnAguaNoHundeNada() {
         CampoBatalla campo = new CampoBatalla(DIMENSION);
         campo.agregarBarco(new Patrulla(true));

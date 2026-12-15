@@ -173,6 +173,20 @@ public class CampoBatalla {
     }
 
     /**
+     * Metodo que devuelve el numero de disparos que impactaron un barco
+     * @return cantidad de aciertos recibidos en este campo
+     */
+    public int getAciertos() {
+        int aciertos = 0;
+        for (Coordenada disparo : disparosRealizados) {
+            if (esImpacto(disparo)) {
+                aciertos++;
+            }
+        }
+        return aciertos;
+    }
+
+    /**
      * Metodo que devuelve el numero de barcos hundidos
      * @return el numero de barcos hundidos
      */
